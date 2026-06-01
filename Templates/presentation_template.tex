@@ -1,0 +1,572 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+% =========================================================
+% PINE BEAMER PRESENTATION TEMPLATE
+% Based on the style of the uploaded DiCE presentation.
+% Compile with: latexmk -pdf pine_beamer_presentation_template.tex
+% =========================================================
+
+% ---------------------------------------------------------
+% THEME
+% ---------------------------------------------------------
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{caption}[numbered]
+\setbeamersize{text margin left=0.55cm,text margin right=0.55cm}
+
+% ---------------------------------------------------------
+% PACKAGES
+% ---------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{adjustbox}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric,fit}
+
+% ---------------------------------------------------------
+% COLOR PALETTE
+% ---------------------------------------------------------
+\definecolor{pine}{RGB}{38,92,74}
+\definecolor{pineDark}{RGB}{27,68,55}
+\definecolor{pineLight}{RGB}{228,240,235}
+\definecolor{pineMid}{RGB}{115,150,136}
+\definecolor{textdark}{RGB}{32,38,36}
+\definecolor{softred}{RGB}{146,54,49}
+\definecolor{softgray}{RGB}{245,246,246}
+\definecolor{softamber}{RGB}{158,109,45}
+
+\setbeamercolor{normal text}{fg=textdark,bg=white}
+\setbeamercolor{structure}{fg=pine}
+\setbeamercolor{title}{fg=white,bg=pineDark}
+\setbeamercolor{subtitle}{fg=white,bg=pineDark}
+\setbeamercolor{frametitle}{fg=white,bg=pineDark}
+\setbeamercolor{block title}{fg=white,bg=pine}
+\setbeamercolor{block body}{fg=textdark,bg=pineLight}
+\setbeamercolor{alertblock title}{fg=white,bg=softred}
+\setbeamercolor{alertblock body}{fg=textdark,bg=softred!8}
+% Correct Beamer color names for alertblock environments.
+\setbeamercolor{block title alerted}{fg=white,bg=softred}
+\setbeamercolor{block body alerted}{fg=textdark,bg=softred!8}
+\setbeamercolor{exampleblock title}{fg=white,bg=pineMid}
+\setbeamercolor{exampleblock body}{fg=textdark,bg=softgray}
+\setbeamercolor{item projected}{fg=white,bg=pine}
+\setbeamercolor{section in toc}{fg=pineDark}
+
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamerfont{title}{series=\bfseries,size=\Large}
+\setbeamerfont{subtitle}{size=\normalsize}
+\setbeamerfont{block title}{series=\bfseries}
+
+% ---------------------------------------------------------
+% CUSTOM COMMANDS
+% ---------------------------------------------------------
+\newcommand{\good}[1]{\textcolor{pineDark}{#1}}
+\newcommand{\warn}[1]{\textcolor{softred}{#1}}
+\newcommand{\idea}[1]{\textcolor{pine}{#1}}
+\newcommand{\minor}[1]{\textcolor{gray!70!black}{#1}}
+\newcommand{\source}[1]{\vfill{\tiny\color{gray!80!black}Source: #1}}
+
+\newcommand{\badge}[1]{%
+  \tikz[baseline=(X.base)]\node[draw=pine,rounded corners=2pt,fill=pineLight,inner xsep=4pt,inner ysep=2pt](X){\scriptsize\good{#1}};%
+}
+
+\newcommand{\keyquestion}[1]{%
+  \vspace{0.35em}
+  \begin{block}{Key question}
+    \centering
+    \idea{#1}
+  \end{block}
+}
+
+\newcommand{\takehome}[1]{%
+  \begin{alertblock}{Take-home message}
+    #1
+  \end{alertblock}
+}
+
+\newcommand{\methodbox}[2]{%
+  \begin{block}{#1}
+    \small #2
+  \end{block}
+}
+
+\newcommand{\warningbox}[2]{%
+  \begin{alertblock}{#1}
+    \small #2
+  \end{alertblock}
+}
+
+\newcommand{\imageplaceholder}[2][0.78\textwidth]{%
+  \begin{tikzpicture}
+    \node[
+      draw=pine,
+      rounded corners=4pt,
+      fill=pineLight,
+      minimum width=#1,
+      minimum height=4.0cm,
+      align=center,
+      inner sep=8pt
+    ] {
+      \good{Figure placeholder}\\[0.25em]
+      \scriptsize Put \texttt{\detokenize{#2}} next to this \texttt{.tex} file\\
+      \scriptsize or replace this slide with your own figure.
+    };
+  \end{tikzpicture}%
+}
+
+\newcommand{\safefigure}[3][0.78\textwidth]{%
+  \begin{figure}
+    \centering
+    \IfFileExists{#2}{%
+      \includegraphics[width=#1]{#2}%
+    }{%
+      \imageplaceholder[#1]{#2}%
+    }
+    \caption{\scriptsize #3}
+  \end{figure}%
+}
+
+% Section divider frame. Use manually after \section{...}.
+\newcommand{\sectionframe}[2]{%
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[pineDark] (current page.south west) rectangle (current page.north east);
+      \fill[pine] (current page.south west) rectangle ([xshift=2.4cm]current page.north west);
+      \node[anchor=west,align=left,text=white] at ([xshift=3.0cm,yshift=0.2cm]current page.west) {%
+        {\Large\bfseries #1}\\[0.45em]
+        {\normalsize #2}
+      };
+    \end{tikzpicture}
+  \end{frame}%
+}
+
+% ---------------------------------------------------------
+% METADATA - replace these fields
+% ---------------------------------------------------------
+\title[Short Title]{Full Presentation Title}
+\subtitle{Subtitle or paper reference}
+\author{Author Name}
+\institute{Course / Laboratory / University}
+\date{Presentation date}
+
+% Optional PDF metadata.
+\hypersetup{
+  colorlinks=true,
+  linkcolor=pineDark,
+  urlcolor=pineDark,
+  citecolor=pineDark
+}
+
+% =========================================================
+% DOCUMENT
+% =========================================================
+\begin{document}
+
+% ---------------------------------------------------------
+% TITLE
+% ---------------------------------------------------------
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ---------------------------------------------------------
+% ROADMAP
+% ---------------------------------------------------------
+\begin{frame}{Structure}
+\scriptsize
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.49\textwidth}
+\begin{block}{1. Context and positioning}
+\begin{itemize}
+  \item What problem is being addressed?
+  \item Why is the problem important?
+  \item What is missing in previous approaches?
+\end{itemize}
+\end{block}
+
+\begin{block}{2. Method}
+\begin{itemize}
+  \item Main idea
+  \item Mathematical objective or algorithm
+  \item Assumptions and constraints
+\end{itemize}
+\end{block}
+
+\column{0.49\textwidth}
+\begin{block}{3. Experiments and results}
+\begin{itemize}
+  \item Data and baselines
+  \item Metrics
+  \item Main empirical findings
+\end{itemize}
+\end{block}
+
+\begin{block}{4. Discussion}
+\begin{itemize}
+  \item Strengths
+  \item Limitations
+  \item Critical interpretation
+\end{itemize}
+\end{block}
+\end{columns}
+\end{frame}
+
+% =========================================================
+\section{Context}
+\sectionframe{1. Context}{State the problem before presenting the method.}
+
+% ---------------------------------------------------------
+% CONTEXT SLIDE
+% ---------------------------------------------------------
+\begin{frame}{1. Starting point: why this problem matters}
+\small
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.50\textwidth}
+\begin{block}{Current situation}
+\begin{itemize}
+  \item Describe the practical or scientific setting.
+  \item Identify the decision, prediction, or mechanism of interest.
+  \item Explain why a naive solution is insufficient.
+\end{itemize}
+\end{block}
+
+\begin{exampleblock}{Concrete example}
+Replace this text with one short example that makes the audience understand the stakes.
+\end{exampleblock}
+
+\column{0.47\textwidth}
+\begin{block}{Core difficulty}
+\begin{itemize}
+  \item Difficulty 1: data, model, or interpretation issue.
+  \item Difficulty 2: methodological limitation.
+  \item Difficulty 3: evaluation or deployment risk.
+\end{itemize}
+\end{block}
+
+\keyquestion{What would a satisfactory solution need to provide?}
+\end{columns}
+\source{Replace with paper, dataset, documentation, or lecture source.}
+\end{frame}
+
+% ---------------------------------------------------------
+% POSITIONING SLIDE
+% ---------------------------------------------------------
+\begin{frame}{1. Positioning: what exists already?}
+\small
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.32\textwidth}
+\begin{block}{Family A}
+\centering
+\badge{Baseline}
+\vspace{0.4em}
+\begin{itemize}
+  \item What it does
+  \item Main advantage
+  \item Main limitation
+\end{itemize}
+\end{block}
+
+\column{0.32\textwidth}
+\begin{block}{Family B}
+\centering
+\badge{Alternative}
+\vspace{0.4em}
+\begin{itemize}
+  \item What it changes
+  \item When it works
+  \item What remains open
+\end{itemize}
+\end{block}
+
+\column{0.32\textwidth}
+\begin{block}{Proposed approach}
+\centering
+\badge{This talk}
+\vspace{0.4em}
+\begin{itemize}
+  \item Key novelty
+  \item Expected benefit
+  \item Evaluation target
+\end{itemize}
+\end{block}
+\end{columns}
+
+\takehome{Do not start with technical details. First make clear what gap the method is supposed to close.}
+\end{frame}
+
+% =========================================================
+\section{Method}
+\sectionframe{2. Method}{Translate the intuition into an objective, architecture, or algorithm.}
+
+% ---------------------------------------------------------
+% METHOD OBJECTIVE SLIDE
+% ---------------------------------------------------------
+\begin{frame}{2. Main idea and objective}
+\small
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.48\textwidth}
+\begin{block}{Intuition}
+\begin{itemize}
+  \item Explain the method in words first.
+  \item Name the inputs and outputs.
+  \item State what is optimized or estimated.
+\end{itemize}
+\end{block}
+
+\begin{block}{Notation}
+\begin{itemize}
+  \item $x$: input observation
+  \item $f$: trained model or target function
+  \item $\theta$: parameters to learn
+  \item $\mathcal{L}$: loss or objective
+\end{itemize}
+\end{block}
+
+\column{0.49\textwidth}
+\begin{alertblock}{Generic objective}
+\[
+  \min_{\theta}
+  \underbrace{\mathcal{L}_{\text{task}}(f_{\theta}(x),y)}_{\text{fit}}
+  + \lambda_1\underbrace{\Omega(\theta)}_{\text{regularization}}
+  + \lambda_2\underbrace{\mathcal{C}(x,\theta)}_{\text{constraint}}.
+\]
+\end{alertblock}
+
+\begin{block}{How to explain the equation}
+Do not just read the formula. Explain what each term rewards or penalizes, and what trade-off the hyperparameters control.
+\end{block}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------
+% PIPELINE / ALGORITHM SLIDE
+% ---------------------------------------------------------
+\begin{frame}{2. Algorithmic view}
+\small
+\centering
+\begin{tikzpicture}[
+  node distance=1.2cm and 1.0cm,
+  box/.style={draw=pine,rounded corners=3pt,fill=pineLight,minimum width=2.5cm,minimum height=0.9cm,align=center,font=\small},
+  arrow/.style={-Latex,thick,draw=pineDark}
+]
+\node[box] (data) {Input data\\$X, y$};
+\node[box,right=of data] (pre) {Preprocess\\encode/scale};
+\node[box,right=of pre] (model) {Fit model\\$f_{\theta}$};
+\node[box,right=of model] (eval) {Evaluate\\metrics};
+\node[box,below=of model] (analysis) {Interpret\\diagnose};
+
+\draw[arrow] (data) -- (pre);
+\draw[arrow] (pre) -- (model);
+\draw[arrow] (model) -- (eval);
+\draw[arrow] (model) -- (analysis);
+\draw[arrow] (analysis.west) -| (pre.south);
+\end{tikzpicture}
+
+\vspace{0.6em}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.48\textwidth}
+\begin{block}{Use this slide for}
+\begin{itemize}
+  \item A method pipeline
+  \item A training loop
+  \item An experimental protocol
+\end{itemize}
+\end{block}
+\column{0.48\textwidth}
+\begin{block}{Keep it disciplined}
+\begin{itemize}
+  \item One box = one operation
+  \item Arrows must mean data flow or dependency
+  \item Avoid decorative complexity
+\end{itemize}
+\end{block}
+\end{columns}
+\end{frame}
+
+% =========================================================
+\section{Experiments}
+\sectionframe{3. Experiments}{Show what was tested, against what, and how it was measured.}
+
+% ---------------------------------------------------------
+% EXPERIMENTAL SETUP SLIDE
+% ---------------------------------------------------------
+\begin{frame}{3. Experimental setup}
+\small
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.52\textwidth}
+\begin{block}{Datasets and baselines}
+\begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{2.0cm}X}
+\toprule
+\textbf{Item} & \textbf{Description} \\
+\midrule
+Dataset 1 & Short description, sample size, feature type. \\
+Dataset 2 & Short description, sample size, feature type. \\
+Baseline A & Explain why this is a relevant comparison. \\
+Baseline B & Explain what this baseline controls for. \\
+\bottomrule
+\end{tabularx}
+\end{block}
+
+\column{0.45\textwidth}
+\begin{block}{Metrics}
+\begin{itemize}
+  \item Metric 1: what it measures.
+  \item Metric 2: what it penalizes.
+  \item Metric 3: what trade-off it reveals.
+\end{itemize}
+\end{block}
+
+\begin{alertblock}{Common mistake}
+A metric is not self-explanatory. Tell the audience whether higher or lower is better and why the metric matches the scientific question.
+\end{alertblock}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------
+% RESULT SLIDE WITH SAFE FIGURE
+% ---------------------------------------------------------
+\begin{frame}{3. Main result: figure-first slide}
+\small
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.58\textwidth}
+\safefigure[0.95\linewidth]{main_result.pdf}{Replace with your main result figure. The template compiles even when the file is absent.}
+
+\column{0.39\textwidth}
+\begin{block}{How to read the figure}
+\begin{itemize}
+  \item Start with the axes.
+  \item State the main pattern.
+  \item State the comparison that matters.
+\end{itemize}
+\end{block}
+
+\begin{alertblock}{Interpretation}
+The important result is not that the curve looks good. The important result is what claim the curve supports.
+\end{alertblock}
+\end{columns}
+\source{Replace with experiment section, figure number, or your own analysis.}
+\end{frame}
+
+% ---------------------------------------------------------
+% RESULT TABLE SLIDE
+% ---------------------------------------------------------
+\begin{frame}{3. Main result: compact table}
+\small
+\centering
+\begin{adjustbox}{max width=0.95\textwidth}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{Metric 1 $\uparrow$} & \textbf{Metric 2 $\downarrow$} & \textbf{Interpretation} \\
+\midrule
+Baseline A & 0.71 & 0.42 & Reasonable reference point \\
+Baseline B & 0.74 & 0.39 & Better fit, similar cost \\
+Proposed method & \good{0.81} & \good{0.31} & Best trade-off in this setting \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\vspace{0.7em}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.48\textwidth}
+\begin{block}{What improved?}
+\begin{itemize}
+  \item Name the strongest empirical gain.
+  \item Compare against the most relevant baseline.
+\end{itemize}
+\end{block}
+\column{0.48\textwidth}
+\begin{block}{What did not improve?}
+\begin{itemize}
+  \item State one limitation directly.
+  \item This makes the result more credible.
+\end{itemize}
+\end{block}
+\end{columns}
+\end{frame}
+
+% =========================================================
+\section{Discussion}
+\sectionframe{4. Discussion}{Separate what the method proves from what it does not prove.}
+
+% ---------------------------------------------------------
+% DISCUSSION SLIDE
+% ---------------------------------------------------------
+\begin{frame}{4. Strengths and limitations}
+\small
+\begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{3.0cm}X}
+\toprule
+\textbf{Property} & \textbf{Assessment} \\
+\midrule
+Strength 1 & What the method clearly does well, and under what assumptions. \\
+\addlinespace
+Strength 2 & What practical advantage the method has compared with alternatives. \\
+\addlinespace
+Limitation 1 & Where the assumptions may fail or where the evidence is incomplete. \\
+\addlinespace
+Limitation 2 & What remains unresolved and should not be overclaimed. \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.6em}
+\takehome{A good discussion slide is not a list of excuses. It defines the correct scope of the claim.}
+\end{frame}
+
+% ---------------------------------------------------------
+% SUMMARY SLIDE
+% ---------------------------------------------------------
+\begin{frame}{Final takeaways}
+\small
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.32\textwidth}
+\begin{block}{1. Problem}
+State the problem in one sentence.
+\end{block}
+
+\column{0.32\textwidth}
+\begin{block}{2. Method}
+State the core method in one sentence.
+\end{block}
+
+\column{0.32\textwidth}
+\begin{block}{3. Result}
+State the strongest result in one sentence.
+\end{block}
+\end{columns}
+
+\vspace{0.8em}
+\begin{alertblock}{One-sentence conclusion}
+Replace this with the single sentence you want the audience to remember after the presentation.
+\end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------
+% REFERENCES
+% ---------------------------------------------------------
+\begin{frame}[allowframebreaks]{References}
+\scriptsize
+\begin{thebibliography}{9}
+\bibitem{paper1}
+Author, A., Author, B., and Author, C. (Year).
+\newblock \emph{Title of the paper}.
+\newblock Venue or journal.
+
+\bibitem{paper2}
+Author, D. (Year).
+\newblock \emph{Book, documentation, or lecture note title}.
+\newblock Publisher, URL, or course information.
+\end{thebibliography}
+\end{frame}
+
+\end{document}

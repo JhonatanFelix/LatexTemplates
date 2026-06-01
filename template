@@ -1,0 +1,107 @@
+#!/bin/sh
+set -eu
+
+usage() {
+  cat <<'EOF'
+Usage: template -poster | -report | -presentation
+
+Create a template in the current directory.
+Existing files are never overwritten.
+
+Options:
+  -poster         Copy the poster Typst template and image assets
+  -report         Copy the report LaTeX template and bibliography file
+  -presentation  Copy the Beamer presentation template
+  -h, --help      Show this help
+EOF
+}
+
+script_path=$0
+while [ -L "$script_path" ]; do
+  link_target=$(readlink "$script_path")
+  case "$link_target" in
+    /*) script_path=$link_target ;;
+    *) script_path="$(cd "$(dirname "$script_path")" && pwd)/$link_target" ;;
+  esac
+done
+
+script_dir=$(cd "$(dirname "$script_path")" && pwd)
+template_dir="$script_dir/Templates"
+
+fail() {
+  printf 'template: %s\n' "$1" >&2
+  exit 1
+}
+
+check_file_dest() {
+  dest=$1
+  [ ! -e "$dest" ] || fail "will not overwrite existing file: $dest"
+}
+
+check_dir_contents_dest() {
+  src_dir=$1
+  dest_dir=$2
+
+  [ -d "$src_dir" ] || fail "missing source directory: $src_dir"
+  for src in "$src_dir"/*; do
+    [ -e "$src" ] || continue
+    check_file_dest "$dest_dir/$(basename "$src")"
+  done
+}
+
+copy_file() {
+  src=$1
+  dest=$2
+
+  [ -f "$src" ] || fail "missing source file: $src"
+
+  cp "$src" "$dest"
+  printf 'created %s\n' "$dest"
+}
+
+copy_dir_contents() {
+  src_dir=$1
+  dest_dir=$2
+
+  [ -d "$src_dir" ] || fail "missing source directory: $src_dir"
+  mkdir -p "$dest_dir"
+
+  for src in "$src_dir"/*; do
+    [ -e "$src" ] || continue
+    dest="$dest_dir/$(basename "$src")"
+    cp -R "$src" "$dest"
+    printf 'created %s\n' "$dest"
+  done
+}
+
+[ -d "$template_dir" ] || fail "cannot find Templates next to this script"
+
+case "${1:-}" in
+  -poster|--poster)
+    check_file_dest "./poster_template.typ"
+    check_dir_contents_dest "$template_dir/img" "./img"
+    copy_file "$template_dir/poster_template.typ" "./poster_template.typ"
+    copy_dir_contents "$template_dir/img" "./img"
+    ;;
+  -report|--report)
+    check_file_dest "./report.tex"
+    check_file_dest "./bibliography.bib"
+    copy_file "$template_dir/report.tex" "./report.tex"
+    copy_file "$template_dir/reportNotes.bib" "./bibliography.bib"
+    ;;
+  -presentation|--presentation)
+    check_file_dest "./presentation_template.tex"
+    copy_file "$template_dir/presentation_template.tex" "./presentation_template.tex"
+    ;;
+  -h|--help)
+    usage
+    ;;
+  "")
+    usage
+    exit 1
+    ;;
+  *)
+    usage >&2
+    exit 1
+    ;;
+esac

@@ -1,0 +1,276 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeBlueTemplate}[2026/10/22 Blue scientific Beamer theme]
+
+% A reusable 16:9 scientific presentation theme inspired by the
+% AnnotationGains and PhD research retrospective decks.
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage{amsmath,amssymb,bm}
+\RequirePackage{array,booktabs,tabularx}
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{ragged2e}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,fit,positioning}
+
+\mode<presentation>
+
+% -----------------------------------------------------------------------------
+% Palette: color-vision-deficiency-safe blue, with green and orange accents.
+% -----------------------------------------------------------------------------
+\definecolor{BTBlue}{RGB}{0,114,178}
+\definecolor{BTNavy}{RGB}{20,63,99}
+\definecolor{BTSky}{RGB}{86,180,233}
+\definecolor{BTGreen}{RGB}{0,158,115}
+\definecolor{BTOrange}{RGB}{213,94,0}
+\definecolor{BTAmber}{RGB}{230,159,0}
+\definecolor{BTPurple}{RGB}{124,58,237}
+\definecolor{BTText}{RGB}{32,43,56}
+\definecolor{BTMuted}{RGB}{94,108,124}
+\definecolor{BTLine}{RGB}{216,224,232}
+\definecolor{BTLight}{RGB}{238,246,250}
+\definecolor{BTGreenLight}{RGB}{232,247,241}
+\definecolor{BTOrangeLight}{RGB}{252,239,231}
+\definecolor{BTGray}{RGB}{246,248,250}
+
+\usecolortheme{default}
+\setbeamercolor{normal text}{fg=BTText,bg=white}
+\setbeamercolor{structure}{fg=BTBlue}
+\setbeamercolor{title}{fg=white,bg=BTNavy}
+\setbeamercolor{subtitle}{fg=white,bg=BTNavy}
+\setbeamercolor{author}{fg=BTText,bg=white}
+\setbeamercolor{date}{fg=BTMuted,bg=white}
+\setbeamercolor{frametitle}{fg=white,bg=BTNavy}
+\setbeamercolor{section in head/foot}{fg=BTNavy,bg=white}
+\setbeamercolor{footline}{fg=BTMuted,bg=white}
+\setbeamercolor{block title}{fg=white,bg=BTBlue}
+\setbeamercolor{block body}{fg=BTText,bg=BTLight}
+\setbeamercolor{block title alerted}{fg=white,bg=BTOrange}
+\setbeamercolor{block body alerted}{fg=BTText,bg=BTOrangeLight}
+\setbeamercolor{block title example}{fg=white,bg=BTGreen}
+\setbeamercolor{block body example}{fg=BTText,bg=BTGreenLight}
+\setbeamercolor{item projected}{fg=white,bg=BTBlue}
+\setbeamercolor{caption name}{fg=BTNavy}
+
+\setbeamerfont{title}{series=\bfseries,size=\LARGE}
+\setbeamerfont{subtitle}{size=\normalsize}
+\setbeamerfont{author}{series=\bfseries,size=\normalsize}
+\setbeamerfont{date}{size=\small}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamerfont{section in head/foot}{series=\bfseries,size=\scriptsize}
+\setbeamerfont{block title}{series=\bfseries}
+\setbeamerfont{caption}{size=\scriptsize}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamersize{text margin left=0.55cm,text margin right=0.55cm}
+\setbeamertemplate{itemize item}{\raise0.15ex\hbox{\scriptsize$\blacktriangleright$}}
+\setbeamertemplate{itemize subitem}{\raise0.2ex\hbox{\tiny$\bullet$}}
+
+% -----------------------------------------------------------------------------
+% Metadata hooks.
+% -----------------------------------------------------------------------------
+\newcommand{\BTLabel}{Research presentation}
+\newcommand{\setbluelabel}[1]{\renewcommand{\BTLabel}{#1}}
+\newcommand{\BTClosing}{Thank you}
+\newcommand{\setblueclosing}[1]{\renewcommand{\BTClosing}{#1}}
+
+% -----------------------------------------------------------------------------
+% Title page.
+% -----------------------------------------------------------------------------
+\setbeamertemplate{title page}{%
+  \vspace*{0.42cm}
+  {\color{BTBlue}\rule{1.05cm}{2.2pt}}\hspace{0.12cm}%
+  {\color{BTMuted}\scriptsize\bfseries\MakeUppercase{\BTLabel}}%
+  \vspace{0.55cm}
+
+  \begin{beamercolorbox}[
+    wd=0.94\paperwidth,
+    sep=0.42cm,
+    leftskip=0.18cm,
+    rounded=true
+  ]{title}
+    \usebeamerfont{title}\inserttitle\par
+    \ifx\insertsubtitle\empty\else
+      \vspace{0.22cm}
+      {\usebeamerfont{subtitle}\color{white!82}\insertsubtitle\par}
+    \fi
+  \end{beamercolorbox}
+
+  \vspace{0.72cm}
+  {\usebeamerfont{author}\color{BTText}\insertauthor\par}
+  \vspace{0.12cm}
+  {\small\color{BTMuted}\insertinstitute\par}
+  \vfill
+  {\usebeamerfont{date}\color{BTMuted}\insertdate\par}
+  \vspace{0.26cm}
+  {\color{BTBlue}\rule{0.92\paperwidth}{1.2pt}}
+}
+
+% -----------------------------------------------------------------------------
+% Header, progress rule, title bar, and footer.
+% -----------------------------------------------------------------------------
+\newlength{\BTProgressWidth}
+\setbeamertemplate{headline}{%
+  \ifnum\insertframenumber>0
+    \begin{beamercolorbox}[wd=\paperwidth,ht=0.36cm,dp=0.08cm,
+      leftskip=0.55cm,rightskip=0.55cm]{section in head/foot}
+      \ifx\insertsection\empty
+        \hfill
+      \else
+        \insertsectionnumber.\ \insertsection
+      \fi
+      \hfill
+      \color{BTMuted}\insertframenumber/\inserttotalframenumber
+    \end{beamercolorbox}
+    \pgfmathsetlength{\BTProgressWidth}{\paperwidth*min(1,\insertframenumber/max(1,\inserttotalframenumber))}
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[BTLine] (0,0) rectangle (\paperwidth,0.045cm);
+      \fill[BTBlue] (0,0) rectangle (\BTProgressWidth,0.045cm);
+    \end{tikzpicture}%
+    \vspace{0.045cm}
+  \fi
+}
+
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.56cm,dp=0.16cm,leftskip=0.55cm]{frametitle}
+    \usebeamerfont{frametitle}\strut\insertframetitle\strut
+  \end{beamercolorbox}%
+}
+
+\setbeamertemplate{footline}{%
+  \leavevmode
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.26cm,dp=0.08cm,
+    leftskip=0.55cm,rightskip=0.55cm]{footline}
+    \fontsize{5.9}{6.8}\selectfont
+    \insertshorttitle
+    \hfill
+    \insertshortauthor
+  \end{beamercolorbox}%
+}
+
+% -----------------------------------------------------------------------------
+% Section divider and closing frame.
+% -----------------------------------------------------------------------------
+\newcommand{\bluesectionframe}[2]{%
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[BTNavy] (current page.south west) rectangle (current page.north east);
+      \node[text=white,align=center,font=\bfseries\fontsize{27}{32}\selectfont,
+        text width=12.6cm]
+        at (current page.center) {{\hypersetup{linkcolor=white}#2}};
+      \node[anchor=south east,text=white!62,font=\tiny]
+        at ([xshift=-0.16cm,yshift=0.12cm]current page.south east)
+        {\insertframenumber/\inserttotalframenumber};
+    \end{tikzpicture}
+  \end{frame}%
+}
+
+\newcommand{\blueclosingframe}[1][\BTClosing]{%
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[BTNavy] (current page.south west) rectangle (current page.north east);
+      \fill[BTBlue] (current page.south west) rectangle
+        ([yshift=0.10cm]current page.south east);
+      \node[text=white,font=\bfseries\fontsize{36}{42}\selectfont]
+        at ([yshift=0.30cm]current page.center) {#1};
+      \node[text=white!72,font=\small]
+        at ([yshift=-0.65cm]current page.center) {\insertauthor};
+    \end{tikzpicture}
+  \end{frame}%
+}
+
+% Automatic section transitions. Comment this line in a deck to disable them.
+\AtBeginSection[]{\bluesectionframe{\insertsectionnumber}{\insertsectionhead}}
+
+% -----------------------------------------------------------------------------
+% Reusable content helpers.
+% -----------------------------------------------------------------------------
+\newcommand{\bluesource}[1]{%
+  \vfill
+  {\color{BTMuted}\fontsize{6.2}{7.2}\selectfont #1}%
+}
+
+\newcommand{\blueemphasis}[1]{%
+  \par\vspace{0.14cm}
+  \begin{tikzpicture}
+    \node[anchor=west,text=BTNavy,align=left,text width=0.91\linewidth,
+      inner xsep=9pt,inner ysep=4pt,font=\bfseries\small] (BTEmphasis)
+      at (0,0) {#1};
+    \draw[BTBlue,line width=2.0pt]
+      (BTEmphasis.north west) -- (BTEmphasis.south west);
+  \end{tikzpicture}%
+}
+
+\newcommand{\bluequestion}[1]{%
+  \begin{exampleblock}{Scientific question}
+    \centering\bfseries #1
+  \end{exampleblock}%
+}
+
+\newcommand{\bluebadge}[2][BTBlue]{%
+  \tikz[baseline=(badge.base)]\node[
+    draw=#1,fill=#1!8,text=#1,rounded corners=1.5pt,
+    inner xsep=4pt,inner ysep=2pt,font=\scriptsize\bfseries
+  ] (badge) {#2};%
+}
+
+\newcommand{\bluemetric}[3][BTBlue]{%
+  \begin{tikzpicture}
+    \node[draw=#1,fill=#1!7,rounded corners=2pt,
+      minimum width=2.55cm,minimum height=1.30cm,align=center,inner sep=5pt] {
+      {\color{#1}\bfseries\fontsize{17}{19}\selectfont #2}\\[-0.08em]
+      {\color{BTMuted}\scriptsize #3}
+    };
+  \end{tikzpicture}%
+}
+
+\newcommand{\bluefigureplaceholder}[2][0.92\linewidth]{%
+  \begin{tikzpicture}
+    \node[draw=BTLine,fill=BTGray,rounded corners=2pt,
+      minimum width=#1,minimum height=4.0cm,align=center,inner sep=8pt] {
+      {\color{BTNavy}\bfseries Figure area}\\[0.25em]
+      {\color{BTMuted}\scriptsize\texttt{\detokenize{#2}}}
+    };
+  \end{tikzpicture}%
+}
+
+\newcommand{\bluesafefigure}[3][0.92\linewidth]{%
+  \begin{figure}
+    \centering
+    \IfFileExists{#2}{\includegraphics[width=#1]{#2}}{\bluefigureplaceholder[#1]{#2}}
+    \ifx\relax#3\relax\else\caption{#3}\fi
+  \end{figure}%
+}
+
+\newcommand{\bluefullfigure}[2][1]{%
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[BTNavy] (current page.south west) rectangle (current page.north east);
+      \node[inner sep=0pt] at (current page.center)
+        {\includegraphics[page=#1,height=\paperheight]{#2}};
+      \node[anchor=south east,text=white,font=\tiny]
+        at ([xshift=-0.15cm,yshift=0.10cm]current page.south east)
+        {\insertframenumber/\inserttotalframenumber};
+    \end{tikzpicture}
+  \end{frame}%
+}
+
+\tikzset{
+  blue flow/.style={draw=BTBlue,very thick,rounded corners=2pt,fill=BTLight,
+    minimum height=0.78cm,align=center,font=\scriptsize,inner sep=5pt},
+  green flow/.style={draw=BTGreen,very thick,rounded corners=2pt,fill=BTGreenLight,
+    minimum height=0.78cm,align=center,font=\scriptsize,inner sep=5pt},
+  orange flow/.style={draw=BTOrange,very thick,rounded corners=2pt,fill=BTOrangeLight,
+    minimum height=0.78cm,align=center,font=\scriptsize,inner sep=5pt},
+  muted flow/.style={draw=BTMuted,thick,rounded corners=2pt,fill=white,
+    minimum height=0.78cm,align=center,font=\scriptsize,inner sep=5pt},
+  blue arrow/.style={-{Latex[length=2.2mm]},thick,draw=BTMuted}
+}
+
+\hypersetup{colorlinks=true,linkcolor=BTNavy,urlcolor=BTBlue,citecolor=BTNavy}
+
+\mode<all>

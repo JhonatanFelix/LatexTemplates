@@ -3,7 +3,7 @@ set -eu
 
 usage() {
   cat <<'EOF'
-Usage: template -poster | -report | -presentation
+Usage: template -poster | -report | -presentation | -blue
 
 Create a template in the current directory.
 Existing files are never overwritten.
@@ -12,6 +12,7 @@ Options:
   -poster         Copy the poster Typst template and image assets
   -report         Copy the report LaTeX template and bibliography file
   -presentation  Copy the Beamer presentation template
+  -blue          Copy the Blue scientific Beamer template and theme
   -h, --help      Show this help
 EOF
 }
@@ -92,6 +93,14 @@ case "${1:-}" in
   -presentation|--presentation)
     check_file_dest "./presentation_template.tex"
     copy_file "$template_dir/presentation_template.tex" "./presentation_template.tex"
+    ;;
+  -blue|--blue|--blue-presentation)
+    check_file_dest "./blue_template.tex"
+    check_file_dest "./beamerthemeBlueTemplate.sty"
+    check_file_dest "./BLUE_TEMPLATE_README.md"
+    copy_file "$template_dir/blue_template.tex" "./blue_template.tex"
+    copy_file "$template_dir/beamerthemeBlueTemplate.sty" "./beamerthemeBlueTemplate.sty"
+    copy_file "$template_dir/BLUE_TEMPLATE_README.md" "./BLUE_TEMPLATE_README.md"
     ;;
   -h|--help)
     usage

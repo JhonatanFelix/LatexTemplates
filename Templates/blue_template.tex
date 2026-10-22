@@ -1,0 +1,270 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+% BLUE TEMPLATE
+% Compile with:
+%   latexmk -pdf -interaction=nonstopmode -halt-on-error blue_template.tex
+
+\usetheme{BlueTemplate}
+
+% -----------------------------------------------------------------------------
+% Replace the metadata below.
+% -----------------------------------------------------------------------------
+\title[Short title]{A Clear Scientific Question Deserves a Clear Visual System}
+\subtitle{A reusable template for methods, experiments, and evidence}
+\author[Author Name]{Author Name}
+\institute{Laboratory or institution}
+\date{Presentation date}
+\setbluelabel{Research presentation}
+\setblueclosing{Questions?}
+
+\hypersetup{
+  pdftitle={Blue scientific presentation template},
+  pdfauthor={Author Name},
+  pdfsubject={Reusable Beamer template}
+}
+
+\begin{document}
+
+% Title frame: use plain to suppress navigation and page chrome.
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Narrative at a glance}
+\small
+\begin{columns}[T,onlytextwidth]
+  \column{0.31\textwidth}
+  \begin{block}{1. Why}
+    Define the scientific problem and the gap in current evidence.
+  \end{block}
+
+  \column{0.31\textwidth}
+  \begin{block}{2. How}
+    Show the controlled design, model, or experimental logic.
+  \end{block}
+
+  \column{0.31\textwidth}
+  \begin{block}{3. What changed}
+    Present the result, uncertainty, and limits of interpretation.
+  \end{block}
+\end{columns}
+
+\vspace{0.55cm}
+\bluequestion{What evidence would genuinely change the audience's conclusion?}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\section{Context}
+
+\begin{frame}{Start from the identification problem}
+\small
+\begin{columns}[T,onlytextwidth]
+  \column{0.48\textwidth}
+  \begin{block}{Observed pattern}
+    \begin{itemize}
+      \item A model or intervention appears to improve an outcome.
+      \item The improvement is reproducible under the current benchmark.
+      \item Several mechanisms could still explain the same observation.
+    \end{itemize}
+  \end{block}
+
+  \column{0.48\textwidth}
+  \begin{alertblock}{Unresolved claim}
+    Better performance alone does not identify why the method works.
+    The comparison must isolate the mechanism being claimed.
+  \end{alertblock}
+
+  \vspace{0.15cm}
+  \bluebadge[BTOrange]{Confounding}
+  \bluebadge[BTGreen]{Controlled comparison}
+\end{columns}
+
+\bluesource{Source: replace with a paper, dataset, protocol, or analysis identifier.}
+\end{frame}
+
+\begin{frame}{A compact data-and-design slide}
+\small
+\begin{columns}[T,onlytextwidth]
+  \column{0.57\textwidth}
+  \begin{block}{Study population and split}
+    \centering
+    \begin{tikzpicture}[x=0.78cm,y=0.66cm]
+      \draw[very thick,BTNavy!75] (0,0) -- (7.0,0);
+      \draw[very thick,BTOrange] (4.25,-0.27) -- (4.25,0.27);
+      \node[below=0.24cm,align=center,font=\scriptsize] at (1.85,0)
+        {Development\\\textbf{1,250} samples};
+      \node[below=0.24cm,align=center,font=\scriptsize] at (5.65,0)
+        {Held-out evaluation\\\textbf{310} samples};
+      \node[above=0.25cm,font=\scriptsize,text=BTOrange] at (4.25,0)
+        {frozen boundary};
+    \end{tikzpicture}
+  \end{block}
+
+  \column{0.39\textwidth}
+  \begin{block}{Three fixed quantities}
+    \centering
+    \bluemetric{1,560}{participants}
+    \vspace{0.18cm}
+
+    \bluemetric[BTGreen]{24}{outcomes}
+  \end{block}
+\end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\section{Method}
+
+\begin{frame}{One diagram should carry the method}
+\small
+\centering
+\begin{tikzpicture}[node distance=0.45cm]
+  \node[blue flow,text width=2.35cm] (data) {Frozen inputs\\and cohort};
+  \node[blue flow,text width=2.35cm,right=of data] (fit) {Fit the baseline\\and proposed model};
+  \node[orange flow,text width=2.35cm,right=of fit] (control) {Apply the\\decisive control};
+  \node[green flow,text width=2.35cm,right=of control] (eval) {Paired evaluation\\on held-out units};
+  \draw[blue arrow] (data) -- (fit);
+  \draw[blue arrow] (fit) -- (control);
+  \draw[blue arrow] (control) -- (eval);
+\end{tikzpicture}
+
+\vspace{0.62cm}
+\begin{columns}[T,onlytextwidth]
+  \column{0.48\textwidth}
+  \begin{block}{What remains fixed}
+    Samples, features, outcome definitions, seeds, and evaluation draws.
+  \end{block}
+  \column{0.48\textwidth}
+  \begin{exampleblock}{What changes}
+    Only the scientific factor required to test the claimed mechanism.
+  \end{exampleblock}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Use equations to expose the comparison}
+\small
+\begin{columns}[T,onlytextwidth]
+  \column{0.46\textwidth}
+  \begin{block}{Model}
+    \[
+      \bm{y}=\bm{X}\bm{\beta}+\bm{Z}\bm{g}+\bm{\varepsilon},
+      \qquad
+      \bm{g}\sim\mathcal{N}(\bm{0},\sigma_g^2\bm{G}).
+    \]
+    State the role of every term. Do not ask the audience to infer it.
+  \end{block}
+
+  \column{0.50\textwidth}
+  \begin{exampleblock}{Primary contrast}
+    \[
+      \Delta_{\mathrm{identity}}
+      =P(\mathrm{real})-\overline{P(\mathrm{matched\ null})}.
+    \]
+    Positive values support the mechanism only when the null preserves the
+    alternative structures that could generate the same gain.
+  \end{exampleblock}
+\end{columns}
+
+\blueemphasis{The equation should make the scientific claim more precise, not merely make the slide look technical.}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\section{Results}
+
+\begin{frame}{Let the main figure dominate}
+\small
+\begin{columns}[T,onlytextwidth]
+  \column{0.66\textwidth}
+  \bluesafefigure[0.96\linewidth]{main_result.pdf}{}
+
+  \column{0.30\textwidth}
+  \begin{block}{Read in this order}
+    \begin{enumerate}
+      \item Define the axes.
+      \item Name the comparison.
+      \item State the uncertainty.
+      \item Give the interpretation.
+    \end{enumerate}
+  \end{block}
+
+  \begin{alertblock}{Do not overclaim}
+    Separate the observed pattern from the mechanism it supports.
+  \end{alertblock}
+\end{columns}
+\end{frame}
+
+\begin{frame}{A result table needs an explicit reading rule}
+\small
+\centering
+\begin{tabularx}{0.94\textwidth}{l>{\centering\arraybackslash}p{2.2cm}>{\centering\arraybackslash}p{2.2cm}X}
+  \toprule
+  \textbf{Condition} & \textbf{Estimate} & \textbf{95\% interval} & \textbf{Interpretation} \\
+  \midrule
+  Baseline & 0.612 & [0.584, 0.640] & Reference predictive performance \\
+  Proposed & \textcolor{BTGreen}{\textbf{0.648}} & [0.621, 0.675] & Total observed improvement \\
+  Matched null & 0.635 & [0.607, 0.663] & Gain attributable to structure alone \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{0.62cm}
+\begin{columns}[T,onlytextwidth]
+  \column{0.48\textwidth}
+  \bluemetric[BTGreen]{+0.013}{identity gain}
+  \column{0.48\textwidth}
+  \bluemetric[BTOrange]{0.71}{posterior probability}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Show robustness without turning the slide into a ledger}
+\small
+\begin{columns}[T,onlytextwidth]
+  \column{0.31\textwidth}
+  \begin{exampleblock}{Stable}
+    Direction is unchanged across prespecified sensitivity analyses.
+  \end{exampleblock}
+
+  \column{0.31\textwidth}
+  \begin{block}{Sensitive}
+    Magnitude changes when the cohort or measurement scale changes.
+  \end{block}
+
+  \column{0.31\textwidth}
+  \begin{alertblock}{Unresolved}
+    One subgroup is underpowered and remains descriptive.
+  \end{alertblock}
+\end{columns}
+
+\vspace{0.70cm}
+\blueemphasis{Robustness supports the scope of the conclusion; it does not rescue an unidentified primary comparison.}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\section{Conclusion}
+
+\begin{frame}{End with the claim, evidence, and boundary}
+\small
+\begin{columns}[T,onlytextwidth]
+  \column{0.31\textwidth}
+  \begin{block}{Claim}
+    State the narrow scientific conclusion in one sentence.
+  \end{block}
+
+  \column{0.31\textwidth}
+  \begin{exampleblock}{Evidence}
+    Name the comparison and uncertainty that support it.
+  \end{exampleblock}
+
+  \column{0.31\textwidth}
+  \begin{alertblock}{Boundary}
+    State what the experiment does not yet establish.
+  \end{alertblock}
+\end{columns}
+
+\vspace{0.72cm}
+\centering
+{\color{BTNavy}\Large\bfseries One precise conclusion is more memorable than five qualified summaries.\par}
+\end{frame}
+
+\blueclosingframe
+
+\end{document}
